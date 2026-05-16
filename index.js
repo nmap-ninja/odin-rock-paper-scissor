@@ -1,3 +1,10 @@
+const yourTurn = document.querySelector(".your-turn");
+const comTurn = document.querySelector(".com-turn");
+const result = document.getElementById("result");
+const rockBtn = document.getElementById("rock");
+const paperBtn = document.getElementById("paper");
+const scissorBtn = document.getElementById("scissor");
+
 function getComputerChoice() {
   let computerChoice = Math.floor(Math.random() * 3);
   if (computerChoice === 0) {
@@ -7,72 +14,59 @@ function getComputerChoice() {
   } else if (computerChoice === 2) {
     return "scissor";
   }
+  console.log("Get Computer Choice function");
 }
 
-function getHumanChoice() {
-  let humanChoice = prompt("Enter you choice rock, paper or scissor");
-  return humanChoice;
-}
+let humanScore = 0;
+let computerScore = 0;
 
-function playGame() {
-  let humanScore = 0;
-  let computerScore = 0;
-  function playRound(humanChoice, computerChoice) {
-    if (humanChoice === computerChoice) {
-      console.log("Game Draw");
-      console.log(
-        `Your Choice: ${humanChoice} and Computer Choice: ${computerChoice}`,
-      );
+function playRound(humanChoice, computerChoice) {
+  if (humanChoice === computerChoice) {
+    console.log("Game Draw");
+    gameRound.innerHTML = `Your Choice: ${humanChoice} and Computer Choice: ${computerChoice}`;
+    computerScore++;
+    humanScore++;
+  } else {
+    if (humanChoice === "paper" && computerChoice === "scissor") {
+      gameRound.innerHTML = `Your Choice: ${humanChoice} and Computer Choice: ${computerChoice}`;
+      console.log(`Computer win`);
       computerScore++;
+    } else if (humanChoice === "scissor" && computerChoice === "paper") {
+      gameRound.innerHTML = `Your Choice: ${humanChoice} and Computer Choice: ${computerChoice}`;
+      console.log(`You win`);
       humanScore++;
-    } else {
-      if (humanChoice === "paper" && computerChoice === "scissor") {
-        console.log(
-          `Your Choice: ${humanChoice} and Computer Choice: ${computerChoice}`,
-        );
-        console.log(`Computer win`);
-        computerScore++;
-      } else if (humanChoice === "scissor" && computerChoice === "paper") {
-        console.log(
-          `Your Choice: ${humanChoice} and Computer Choice: ${computerChoice}`,
-        );
-        console.log(`You win`);
-        humanScore++;
-      } else if (humanChoice === "rock" && computerChoice === "paper") {
-        console.log(
-          `Your Choice: ${humanChoice} and Computer Choice: ${computerChoice}`,
-        );
-        console.log(`Computer win`);
-        computerScore++;
-      } else if (humanChoice === "paper" && computerChoice === "rock") {
-        console.log(
-          `Your Choice: ${humanChoice} and Computer Choice: ${computerChoice}`,
-        );
-        console.log(`You win`);
-        humanScore++;
-      } else if (humanChoice === "rock" && computerChoice === "scissor") {
-        console.log(
-          `Your Choice: ${humanChoice} and Computer Choice: ${computerChoice}`,
-        );
-        console.log(`You win`);
-        humanScore++;
-      } else if (humanChoice === "scissor" && computerChoice === "rock") {
-        console.log(
-          `Your Choice: ${humanChoice} and Computer Choice: ${computerChoice}`,
-        );
-        console.log(`Computer win`);
-        computerScore++;
-      }
+    } else if (humanChoice === "rock" && computerChoice === "paper") {
+      gameRound.innerHTML = `Your Choice: ${humanChoice} and Computer Choice: ${computerChoice}`;
+      console.log(`Computer win`);
+      computerScore++;
+    } else if (humanChoice === "paper" && computerChoice === "rock") {
+      gameRound.innerHTML = `Your Choice: ${humanChoice} and Computer Choice: ${computerChoice}`;
+      console.log(`You win`);
+      humanScore++;
+    } else if (humanChoice === "rock" && computerChoice === "scissor") {
+      gameRound.innerHTML = `Your Choice: ${humanChoice} and Computer Choice: ${computerChoice}`;
+      console.log(`You win`);
+      humanScore++;
+    } else if (humanChoice === "scissor" && computerChoice === "rock") {
+      gameRound.innerHTML = `Your Choice: ${humanChoice} and Computer Choice: ${computerChoice}`;
+      console.log(`Computer win`);
+      computerScore++;
     }
   }
-
-  playRound(getHumanChoice(), getComputerChoice());
-  playRound(getHumanChoice(), getComputerChoice());
-  playRound(getHumanChoice(), getComputerChoice());
-  playRound(getHumanChoice(), getComputerChoice());
-  playRound(getHumanChoice(), getComputerChoice());
-  console.log("Game End");
-  console.log(`Human Score: ${humanScore}, Computer Score: ${computerScore}`);
 }
 
-playGame();
+rockBtn.addEventListener("click", (event) => {
+  playRound(event.target.innerHTML, getComputerChoice());
+  console.log(event.target.innerHTML);
+});
+paperBtn.addEventListener("click", (event) => {
+  playRound(event.target.innerHTML, getComputerChoice());
+  console.log(event.target.innerHTML);
+});
+scissorBtn.addEventListener("click", (event) => {
+  playRound(event.target.innerHTML, getComputerChoice());
+  console.log(event.target.innerHTML);
+});
+
+console.log("Game End");
+console.log(humanScore, computerScore);

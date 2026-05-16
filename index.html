@@ -4,8 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rock Paper Scissor</title>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <div class="game-container">
+      <div class="game-score">
+        <p>Your Score: <span class="your-score">0</span></p>
+        <p>Com Score: <span class="com-score">0</span></p>
+      </div>
+      <div class="game-card">
+        <div class="game-round">
+          <p class="turn">
+            Your choice: <span class="your-turn">paper</span> | Com choice:
+            <span class="com-turn">scissor</span>
+          </p>
+        </div>
+      </div>
+      <div class="btns">
+        <button id="rock" style="--bg-clr: burlywood">rock</button>
+        <button id="paper" style="--bg-clr: antiquewhite">paper</button>
+        <button id="scissor" style="--bg-clr: cornflowerblue">scissor</button>
+      </div>
+    </div>
+
+    <div id="result">
+      <h1 class="winner">You win</h1>
+      <button class="reset-btn">reset</button>
+    </div>
     <script src="index.js"></script>
   </body>
 </html>
